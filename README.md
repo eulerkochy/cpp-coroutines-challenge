@@ -202,12 +202,17 @@ You need bash, CMake, Ninja and a C++23 compiler (see [Requirements](#requiremen
 
 ```
 cmake --preset debug                  # or: asan-ubsan
-cmake --build --preset debug
+cmake --build --preset debug --target stage_03   # build one stage
+ctest --preset debug -L stage-03                 # run it
+cmake --build --preset debug          # all stages: only once every stage compiles
 ctest --preset debug                  # all stages
-ctest --preset debug -L stage-03      # one stage
 ```
 
-Build directories are `build/<preset>`. Targets are `stage_01` ... `stage_08`;
+Build one stage at a time until you reach the end: later stages' tests use
+`static_assert` to require members you have not written yet, so a full
+`cmake --build` stops on them.
+
+Plain CMake builds into `build/<preset>`; `./cppatlas test` uses one directory per compiler, such as `build/debug-g++-16`. Targets are `stage_01` ... `stage_08`;
 the `harness-selftest` test checks the harness itself and does not depend on
 your code.
 

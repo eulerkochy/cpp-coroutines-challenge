@@ -937,7 +937,7 @@ post_run() {
             *) what="the grader asked to slow down (HTTP 429)" ;;
             esac
             if [ $busy -gt $max_busy ]; then
-                fail "$what; gave up after $max_busy retries." "Try again in a minute. $LOCAL_HINT"
+                fail "$what; gave up after $max_busy retries." "Lots of people are submitting right now. Your code is fine; wait a minute and run ./cppatlas submit again. $LOCAL_HINT"
             fi
             wait="$(retry_after 10)"
             nap "$wait" "$what" "$what; retrying in ${wait}s (retry $busy of $max_busy)"
